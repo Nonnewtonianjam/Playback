@@ -1,0 +1,21 @@
+# Environment
+.env
+
+# Data volumes
+data/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Antigravity
+.agent/

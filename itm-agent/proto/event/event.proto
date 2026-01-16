@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package event;
+
+option go_package = "github.com/example/itm-agent/proto/event";
+
+enum EventType {
+  UNKNOWN = 0;
+  HTTP_REQUEST = 1;
+  DB_QUERY = 2;
+  ERROR = 3;
+}
+
+message Event {
+  string trace_id = 1;
+  string span_id = 2;
+  string service_name = 3;
+  EventType event_type = 4;
+  int64 timestamp_ns = 5;
+  int64 duration_ns = 6;
+  
+  // Additional fields for context
+  string name = 7;             // Operation name (e.g., "GET /api/v1/users" or "SELECT users")
+  map<string, string> tags = 8; // Metadata (method, status code, db instance, etc.)
+  string error = 9;            // Error message if any
+}
+
+service Collector {
+  rpc SendEvents(EventBatch) returns (Response);
+}
+
+message EventBatch {
+  repeated Event events = 1;
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+}
